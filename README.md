@@ -16,14 +16,20 @@ Telefone (puslapis iš kairės į dešinę, iš viršaus į apačią):
 
 ## Kas veikia
 
-- Tvarkaraštis su datomis (Vilniaus laikas), dienos ir savaitės rodinys, filtrai pagal tikslą, lygį, trenerį ir laisvas vietas; registracija iki 14 dienų į priekį.
-- Registracija, laukiančiųjų sąrašas, nemokama pirma treniruotė, narystės užklausa.
-- Kainų palyginimas pagal tai, kiek kartų per savaitę sportuoji, ir savaitės planas iš laisvų treniruočių.
-- Perėjimai slenkant: tvarkaraštis užslenka ant pirmo ekrano, treniruočių nuotraukos keičiasi juostomis, nauja spalva pakyla juostomis. Įjungus „mažiau judesio“ jie nerodomi.
+- Tvarkaraštis su datomis (Vilniaus laikas): dienos laiko juosta ir savaitės rodinys su pavadinimais. Laisvos, pilnos, pasibaigusios ir filtro neatitinkančios treniruotės skiriasi forma. Registracija iki 14 dienų į priekį.
+- Filtras pagal treniruotės rūšį; paros metas, lygis, treneris ir laisvos vietos – „Daugiau filtrų“.
+- Registracija, laukiančiųjų sąrašas, nemokama pirma treniruotė, paketo ir narystės užklausa.
+- Kainų palyginimas 1–4 kartams per savaitę: atskirai rodoma, kiek sumoki ir kiek atsieina viena treniruotė.
+- Savaitės planas: galima pakeisti treniruotę ir atsisiųsti kalendoriaus failą (.ics).
+- Keturios treniruotės: slenkant nuotrauką uždengia ir atidengia keturi logotipo stulpeliai. Įjungus „mažiau judesio“ (taip pat kai Windows animacijos išjungtos) rodoma rami versija.
+
+## Matavimai (2026-12-23, vietinė versija)
+
+Lighthouse telefone 100 (3 matavimų mediana; ankstesnė versija 92), kompiuteryje 100, prieinamumas 100. LCP telefone 1,59 s, CLS 0. SEO balas sąmoningai žemas: demonstracinis puslapis paslėptas nuo paieškos (`noindex`). Playwright: 320–1920 px, Chromium, Firefox ir WebKit. Tikrame telefone ir su ekrano skaitytuvu netikrinta.
 
 ## Dizainas
 
-Spalvos: žalsvai mėlyna #12323a, persikinė #f5b597, šviesi #eef2ef. Šriftas: Onest (SIL Open Font License 1.1). Nuotraukos: Unsplash.
+Sistema – logotipo keturi stulpeliai (platus, siauras, siauras, platus). Spalvos: žalsvai mėlyna #12323a, persikinė #f5b597, šviesi #eef2ef. Šriftai: antraštėms Bricolage Grotesque, tekstui Onest (abu SIL Open Font License 1.1). Nuotraukos: Unsplash.
 
 Skaitomas kodas: `saltinis/` (naudoja bendrus PULSAS modulius, atskirai nesikompiliuoja).
 
@@ -31,22 +37,28 @@ Skaitomas kodas: `saltinis/` (naudoja bendrus PULSAS modulius, atskirai nesikomp
 
 ```text
 Judėk savo ritmu
-Funkcinės treniruotės mažose grupėse Vilniuje. Pirma treniruotė nemokama.
+Jėgos, funkcinės, mobilumo ir HIIT treniruotės mažose grupėse Vilniuje.
 Išbandyk nemokamai
 Žiūrėti tvarkaraštį
-Artimiausia laisva: šiandien, gruodžio 23 d., 18:45, Strength.
+Artimiausia laisva treniruotė: rytoj, gruodžio 24 d., 07:00.
 
 ---
 
 Tvarkaraštis
-Pasirink dieną ir treniruotę, palik kontaktus. Vietą patvirtinsime el. paštu.
+Pasirink treniruotę ir palik kontaktus. Vietą patvirtina studija el. paštu.
 Diena
 Savaitė
 Visos
-Atgauti lankstumą
-Sustiprinti visą kūną
-Išmokti kelti štangą
-Pagerinti ištvermę
+Mobilumo
+Funkcinė
+Jėgos
+HIIT
+Daugiau filtrų
+Paros metas
+visas
+rytas (iki 11 val.)
+diena (11–17 val.)
+vakaras (nuo 17 val.)
 Lygis
 visi
 visi lygiai
@@ -57,14 +69,13 @@ visi
 Ieva K.
 Lukas R.
 Dovydas P.
-Tik laisvos vietos
-Jau sportuoju, siūlyk ir pažengusiems
+Tik su laisvomis vietomis
 ←
 Pr
 21
 An
 22
-Šiandien
+Tr
 23
 Kt
 24
@@ -75,25 +86,19 @@ Pn
 Sk
 27
 →
-Trečiadienis, gruodžio 23 d.: 5 treniruotės
-Ryte
-Dieną
-Vakare
+Ketvirtadienis, gruodžio 24 d.: 4 treniruotės su laisvomis vietomis
 07:00
-HIIT
-Įvyko
+Funkcinė
+Liko 7
 12:15
-Functional
-Įvyko
+Jėgos
+Liko 6
 17:30
-Functional
-Baigta
-18:45
-Strength
+HIIT
 Liko 1
-20:00
-Mobility
-Liko 8
+18:45
+Mobilumo
+Liko 6
 7
 9
 11
@@ -102,86 +107,107 @@ Liko 8
 17
 19
 21
-Strength, 18:45–19:45
-Šiandien, gruodžio 23 d.
-Lukas R.
+Laisva
+Pilna, laukiančiųjų sąrašas
+Pasibaigė
+Neatitinka filtro
+Funkcinė treniruotė (Functional)
+Rytoj, gruodžio 24 d., 07:00–07:55
+Dovydas P.
 Visi lygiai
-Paskutinė vieta
+Liko 7 vietos
 Registruotis
 
 ---
 
-Treniruotės
-Keturios rūšys, nuo ramios iki intensyvios. Pradedantiesiems tinka pirmosios trys.
-Atgauti lankstumą
-Mobility, 50 min, intensyvumas žemas
+Keturios treniruotės
+Mobilumo treniruotė (Mobility)
+Ramus tempas sąnariams ir nugarai. 50 min, intensyvumas žemas.
 10 min apšilimas, 25 min sąnarių mobilumas, 15 min tempimas ir kvėpavimas.
 Rasti laiką
-Sustiprinti visą kūną
-Functional, 55 min, intensyvumas vidutinis
+Funkcinė treniruotė (Functional)
+Jėga, kurios reikia kasdien. 55 min, intensyvumas vidutinis.
 10 min apšilimas, 35 min darbas stotelėmis, 10 min tempimas.
 Rasti laiką
-Išmokti kelti štangą
-Strength, 60 min, intensyvumas vidutinis–aukštas
+Jėgos treniruotė (Strength)
+Mokaisi kelti štangą ir matai pažangą. 60 min, intensyvumas vidutinis–aukštas.
 15 min apšilimas ir technika, 40 min pagrindinio pratimo serijos, 5 min tempimas.
 Rasti laiką
-Pagerinti ištvermę
-HIIT, 45 min, intensyvumas aukštas
+Intensyvi intervalinė treniruotė (HIIT)
+Trumpi intervalai ištvermei. 45 min, intensyvumas aukštas.
 10 min apšilimas, 28 min intervalai, 7 min atsistatymas.
 Rasti laiką
 
 ---
 
+Viena salė. Maža grupė. Treneris šalia.
+Treneris mato kiekvieną
+Parodo pratimą, pataiso techniką ir pasiūlo lengvesnį ar sunkesnį variantą.
+Iki 14 žmonių
+Jėgos treniruotėse – iki 10, kad kiekvienam užtektų vietos prie štangos.
+Įranga visam kūnui
+Štangos ir diskai, giros, medicininiai kamuoliai, virvės, dėžės, žiedai, skersinis ir irklavimo treniruokliai.
+
+---
+
 Kainos
-Kiek kartų per savaitę planuoji sportuoti? Pažymėsime, kas tau pigiausia.
+Kiek kartų per savaitę planuoji ateiti?
 1
 2
 3
 4
+Ateinant 2 kartus per savaitę labiausiai tinka 8 treniruočių paketas: viena treniruotė atsieina apie 11,13 €, o perkant po vieną – 15 €.
 Vienkartinė treniruotė
-Kai ateini kartais
+Sumoki
 15 €
-už treniruotę
-Be įsipareigojimų
-Per 4 savaites
-120 €
-Rinktis laiką
+kiekvieną kartą
+Viena treniruotė atsieina
+15 €
+Kaina nepriklauso nuo to, kaip dažnai ateini.
+Galioja
+pasirinktai treniruotei
+Atnaujinimas
+nėra, moki tik už apsilankymą
+Atšaukimas
+likus ne mažiau kaip 6 val.*
+Rinktis treniruotę
+Tinka tavo ritmui
 8 treniruočių paketas
-Kai sportuoji 1–2 kartus per savaitę
+Sumoki
 89 €
-už 8 treniruotes
-Galioja 6 savaites, neatsinaujina*
-Per 4 savaites
-89 €Pigiausia tau
-Teirautis
+iš karto, už 8 treniruotes
+Viena treniruotė atsieina
+apie 11,13 €
+Išnaudosi visas 8, užteks 4 savaitėms.
+Galioja
+6 savaites nuo pirmos treniruotės*
+Atnaujinimas
+automatiškai neatsinaujina*
+Nepanaudotos
+treniruotės po 6 savaičių nebegalioja*
+Teirautis dėl paketo
 Neribota narystė
-Kai sportuoji 3 ir daugiau kartų
+Sumoki
 119 €
-per mėnesį
-Atsinaujina kas mėnesį, minimalaus termino nėra*
-Per 4 savaites
-119 €
-Teirautis
-Pigiausia: 8 treniruočių paketas, 89 € per 4 savaites
-Paketo, narystės ir atšaukimo sąlygos
-8 treniruočių paketas
-Mokama vieną kartą.
-Galioja 6 savaites nuo pirmos paketo treniruotės*. Nepanaudotos treniruotės vėliau nebegalioja*.
-Susirgus galiojimą galima pristabdyti*.
-Neribota narystė
-Mokama kas mėnesį, narystė atsinaujina, kol jos neatsisakai*.
-Minimalaus termino nėra*. Atsisakyti galima parašius el. paštu iki kito mokėjimo dienos*.
-Pristabdyti galima vieną kartą per metus iki 30 dienų*.
-Pirma nemokama treniruotė
-Vieną kartą vienam žmogui, užsiregistravus iš anksto, į treniruotę visiems lygiams arba pradedantiesiems, kurioje yra laisvų vietų.
-Registracija ir mokėjimas
+kas mėnesį
+Viena treniruotė atsieina
+apie 13,73 €
+Vidutiniškai 9 apsilankymai per mėnesį.
+Galioja
+kalendorinį mėnesį*
+Atnaujinimas
+atsinaujina kas mėnesį*
+Atšaukimas
+bet kada iki kito mokėjimo dienos*
+Teirautis dėl narystės
+Paketo vertė skaičiuojama per jo 6 savaites, narystės – per vidutinį mėnesį (52 savaitės / 12). Kainos demonstracinės, * sąlygos nepatvirtintos.
+Registracijos, atšaukimo ir mokėjimo sąlygos
 Registruotis galima likus ne daugiau kaip 14 dienų ir ne mažiau kaip 15 min. iki treniruotės*.
 Registracija yra užklausa: vieta patvirtinama, kai studija atsako el. laišku.
 Atšaukti galima likus ne mažiau kaip 6 valandoms iki treniruotės, parašius el. paštu*.
 Mokėjimo informaciją atsiunčiame el. paštu, internetu mokėti nereikia.
-Studija išgalvota: kainos demonstracinės, * sąlygos nepatvirtintos.
 Tavo savaitė: 2 treniruotės
-Parinkome laisvas treniruotes su poilsio dienomis tarp jų. Gali registruotis iškart.
+Parinkome laisvas artimiausių 7 dienų treniruotes su poilsiu tarp jų. Netinkamą gali pakeisti.
 Tikslas
 atgauti lankstumą
 sustiprinti visą kūną
@@ -193,39 +219,45 @@ ryte
 dieną
 vakare
 Šiandien, 23 d.
-18:45
-Strength, Lukas R.
-Paskutinė vieta
-Registruotis
-Rytoj, 24 d.
 Poilsis
+Rytoj, 24 d.
+07:00
+Funkcinė, Dovydas P.
+Liko 7 vietos
+Registruotis
+Keisti
 Penktadienis, 25 d.
 Poilsis
 Šeštadienis, 26 d.
-09:00
-Functional, Ieva K.
-Liko 5 vietos
-Registruotis
+Poilsis
 Sekmadienis, 27 d.
 Poilsis
 Pirmadienis, 28 d.
-Poilsis
+17:30
+Jėgos, Lukas R.
+Liko 6 vietos
+Registruotis
+Keisti
 Antradienis, 29 d.
 Poilsis
+Atsisiųsti planą kalendoriui (.ics)
+Tai tik priminimas sau. Vietas rezervuok atskirai.
 
 ---
 
 Treneriai
-Grupėje iki 14 žmonių, jėgos treniruotėse iki 10, todėl treneris spėja prieiti prie kiekvieno.
 Lukas R.
 Jėgos treniruočių treneris
 Sudaro jėgos programą kelių savaičių ciklais.
-Rodyti šio trenerio treniruotes
+Šio trenerio treniruotės
+Ieva K., funkcinių treniruočių trenerė
+Lukas R., jėgos treniruočių treneris
+Dovydas P., ištvermės ir hiit treneris
 
 ---
 
 Pirma treniruotė nemokama
-Vieną kartą vienam žmogui, užsiregistravus iš anksto, į treniruotę visiems lygiams arba pradedantiesiems, kurioje yra laisvų vietų.
+Vieną kartą vienam žmogui, į treniruotę visiems lygiams arba pradedantiesiems. Pasirink laiką, kuris tinka.
 Tikslas
 dar nežinau
 atgauti lankstumą
@@ -237,16 +269,18 @@ bet kada
 ryte
 dieną
 vakare
-Šiandien, gruodžio 23 d., 18:45
-Strength, Lukas R., paskutinė vieta
-Registruotis
-Šiandien, gruodžio 23 d., 20:00
-Mobility, Ieva K., liko 8 vietos
-Registruotis
 Rytoj, gruodžio 24 d., 07:00
-Functional, Dovydas P., liko 7 vietos
+Funkcinė treniruotė (Functional)
+Dovydas P., visi lygiai, liko 7 vietos
 Registruotis
-Rinktis kitą laiką
+Rytoj, gruodžio 24 d., 12:15
+Jėgos treniruotė (Strength)
+Lukas R., pradedantiesiems, liko 6 vietos
+Registruotis
+Rytoj, gruodžio 24 d., 18:45
+Mobilumo treniruotė (Mobility)
+Ieva K., visi lygiai, liko 6 vietos
+Registruotis
 
 ---
 
@@ -274,5 +308,5 @@ Pirmadienis–penktadienis
 08:30–14:00
 Sekmadienis
 09:30–13:00
-Demonstracinis projektas: studija, treneriai, kainos ir tvarkaraštis išgalvoti. Nuotraukos iš „Unsplash“.
+Demonstracinis projektas. Studija, treneriai, kainos, tvarkaraštis, laisvos vietos ir * pažymėtos sąlygos išgalvoti. Nuotraukos iš „Unsplash“.
 ```
