@@ -40,7 +40,7 @@ const BODY: Record<PageKey, () => string> = {
   </div>
   <div class="say"><h1 id="h1">${meta.home.h1}</h1><p>${meta.home.lead}</p>
     <div class="acts"><a class="btn" href="${href('first')}">${TRY}</a><a class="lnk" href="${href('timetable')}">${tx('Žiūrėti tvarkaraštį', 'See the timetable')}</a></div>
-    <p class="soon" data-near></p></div>
+    <div class="soon" data-near></div></div>
 </section>
 <section class="about" aria-labelledby="about-h"><h2 id="about-h">${about.h2}</h2><div><p data-marks>${rich(about.text)}</p><a class="lnk" href="${href('studio')}">${tx('Daugiau apie studiją', 'More about the studio')}</a></div></section>
 <nav class="doors" aria-label="${tx('Puslapiai', 'Pages')}" data-doors>${doors.map((d) => `<a href="${href(d.key)}"><span class="pic"><img src="/img/${d.img}-900.webp" srcset="/img/${d.img}-480.webp 480w, /img/${d.img}-900.webp 900w" sizes="(min-width: 961px) 46vw, 50vw" width="900" height="720" loading="lazy" alt=""></span><span class="tag"><strong>${meta[d.key].nav}</strong><span>${d.text}</span></span></a>`).join('')}</nav>

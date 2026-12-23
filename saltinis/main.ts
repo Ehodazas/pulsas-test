@@ -18,9 +18,17 @@ const mouse = matchMedia('(hover: hover) and (pointer: fine)');
 const closest = (e: Event, s: string) => (e.target as HTMLElement).closest<HTMLElement>(s);
 
 /* ---------- Home: nearest class; the two narrow hero columns follow the mouse like level meters ---------- */
+let nearId = '';
 const near = () => {
   const o = upcoming(suitsNewcomer, 1)[0];
-  $('[data-near]').textContent = o ? `${tx('Artimiausia laisva treniruotė', 'Next class with free spots')}: ${inSentence(whenText(o.date))}, ${o.session.start}.` : '';
+  if (o?.id === nearId) return; // nothing new: keep the button (and its focus) as it is
+  nearId = o?.id ?? '';
+  const box = $('[data-near]');
+  if (!o) { box.textContent = ''; return; }
+  const f = formatById(o.session.format);
+  const book = tx('Registruotis', 'Book');
+  box.innerHTML = `<p>${tx('Artimiausia laisva vieta', 'Next free spot')}<strong>${whenText(o.date).split(',')[0]}, ${o.session.start}, ${esc(f.short)}</strong></p><button class="btn btn-s btn-l" type="button" aria-label="${book}: ${esc(f.full)}, ${whenText(o.date)}, ${o.session.start}">${book}</button>`;
+  $('button', box).addEventListener('click', (e) => openRegistration({ kind: 'session', occ: o }, e.currentTarget as HTMLElement));
 };
 function initMeters() {
   if (calm() || !mouse.matches) return;
