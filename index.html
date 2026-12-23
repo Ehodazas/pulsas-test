@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#12323a">
+<title>PULSAS – funkcinės treniruotės Vilniuje (demo)</title><link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="./assets/index-B3XbGTpA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-GI5gpAdp.css">
+</head>
+<body>
+<a class="skip" href="#turinys">Pereiti prie turinio</a>
+<header class="top" data-top>
+  <a class="logo" href="#" aria-label="Pulsas, į pradžią"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Pulsas</a>
+  <nav aria-label="Pagrindinė navigacija"><a href="#tvarkarastis">Tvarkaraštis</a><a href="#treniruotes">Treniruotės</a><a href="#kainos">Kainos</a><a href="#treneriai">Treneriai</a></nav>
+  <a class="btn btn-s" href="#pirmas">Išbandyk nemokamai</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-burger><span class="vh">Meniu</span><i></i><i></i></button>
+</header>
+<div class="menu" id="menu" data-menu hidden><nav aria-label="Mobili navigacija"><a href="#tvarkarastis">Tvarkaraštis</a><a href="#treniruotes">Treniruotės</a><a href="#kainos">Kainos</a><a href="#treneriai">Treneriai</a><a href="#pirmas">Pirmas kartas ir klausimai</a></nav></div>
+
+<main id="turinys">
+<section class="hero" data-hero>
+  <div class="shot"><img class="ph" data-ph src="img/hero.webp" width="1800" height="1012" fetchpriority="high" alt="Treneris ir klientė laiko giras virš galvos šviesioje salėje"></div>
+  <div class="say">
+    <h1>Judėk savo ritmu</h1>
+    <p>Funkcinės treniruotės mažose grupėse Vilniuje. Pirma treniruotė nemokama.</p>
+    <div class="acts"><a class="btn" href="#pirmas">Išbandyk nemokamai</a><a class="lnk" href="#tvarkarastis">Žiūrėti tvarkaraštį</a></div>
+    <p class="soon" data-near></p>
+  </div>
+</section>
+
+<section class="tt" id="tvarkarastis" aria-labelledby="tt-h">
+  <div class="tt-head">
+    <div><h2 id="tt-h">Tvarkaraštis</h2><p class="rule">Pasirink dieną ir treniruotę, palik kontaktus. Vietą patvirtinsime el. paštu.</p></div>
+    <div class="seg" role="group" aria-label="Rodinys"><button type="button" data-view="day">Diena</button><button type="button" data-view="week">Savaitė</button></div>
+  </div>
+  <div class="goals" role="group" aria-label="Tikslas" data-goals></div>
+  <details class="filt" data-filt open><summary>Daugiau filtrų</summary><div class="more">
+    <label>Lygis <select data-level></select></label>
+    <label>Treneris <select data-coach></select></label>
+    <label class="chk"><input type="checkbox" data-free> Tik laisvos vietos</label>
+    <label class="chk"><input type="checkbox" data-exp> Jau sportuoju, siūlyk ir pažengusiems</label>
+  </div></details>
+  <div class="cal">
+    <button class="arr" type="button" data-week="-1" aria-label="Ankstesnė savaitė">←</button>
+    <div class="days" role="group" aria-label="Diena" data-days></div>
+    <button class="arr" type="button" data-week="1" aria-label="Kita savaitė">→</button>
+  </div>
+  <p class="stat" aria-live="polite" data-stat></p>
+  <div class="scr" data-scr tabindex="-1"><div class="board" data-board></div></div>
+  <div class="det" aria-live="polite" data-det></div>
+</section>
+
+<section class="four" id="treniruotes" aria-labelledby="four-h">
+  <div class="four-t"><h2 id="four-h">Treniruotės</h2><p>Keturios rūšys, nuo ramios iki intensyvios. Pradedantiesiems tinka pirmosios trys.</p></div>
+  <div class="gal" data-gal></div>
+  <div class="frame" data-frame aria-hidden="true"></div>
+</section>
+
+<section class="cost" id="kainos" aria-labelledby="cost-h">
+  <h2 id="cost-h">Kainos</h2>
+  <div class="ask"><p class="rule" id="how">Kiek kartų per savaitę planuoji sportuoti? Pažymėsime, kas tau pigiausia.</p><div class="seg num" role="group" aria-labelledby="how" data-times><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button></div></div>
+  <ul class="plans" data-plans></ul><p class="vh" aria-live="polite" data-cost-say></p>
+  <details class="terms"><summary>Paketo, narystės ir atšaukimo sąlygos</summary><div data-terms></div></details>
+  <div class="mineh"><h3 data-week-h></h3><p class="rule">Parinkome laisvas treniruotes su poilsio dienomis tarp jų. Gali registruotis iškart.</p>
+  <div class="ask"><label>Tikslas <select data-plan-goal></select></label><label>Laikas <select data-plan-part><option value="any">bet kada</option><option value="ryte">ryte</option><option value="diena">dieną</option><option value="vakare">vakare</option></select></label></div></div>
+  <ol class="wk7" data-wk7></ol><p class="miss" data-miss aria-live="polite"></p>
+</section>
+
+<section class="crew" id="treneriai" aria-labelledby="crew-h">
+  <div><h2 id="crew-h">Treneriai</h2><p>Grupėje iki 14 žmonių, jėgos treniruotėse iki 10, todėl treneris spėja prieiti prie kiekvieno.</p><div class="who" data-who></div></div>
+  <div class="trio" data-trio></div>
+</section>
+
+<section class="first" id="pirmas" aria-labelledby="first-h"><div class="seam" aria-hidden="true" data-seam></div>
+  <figure class="shut"><img src="img/coachhelp.webp" width="1200" height="1200" loading="lazy" alt="Treneris pataiso klientės rankų padėtį"></figure>
+  <div class="first-t"><h2 id="first-h">Pirma treniruotė nemokama</h2><p data-first-terms></p><div class="ask"><label>Tikslas <select data-t-goal></select></label><label>Laikas <select data-t-part><option value="all">bet kada</option><option value="ryte">ryte</option><option value="diena">dieną</option><option value="vakare">vakare</option></select></label></div><ul class="slots" data-slots aria-live="polite"></ul>
+    <a class="lnk" href="#tvarkarastis">Rinktis kitą laiką</a></div>
+</section>
+
+<section class="faq" aria-labelledby="faq-h"><h2 id="faq-h">Pirmas kartas</h2><div class="faq-g"><ol class="steps" data-steps></ol><div data-faq></div></div></section>
+</main>
+<footer class="foot"><div class="seam" aria-hidden="true" data-seam></div><div><a class="logo" href="#"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Pulsas</a><p>Vilnius<br><a href="mailto:labas@pulsas.example">labas@pulsas.example</a></p><button class="btn btn-l btn-s" type="button" data-question>Užduoti klausimą</button></div><dl data-hours></dl><p class="demo">Demonstracinis projektas: studija, treneriai, kainos ir tvarkaraštis išgalvoti. Nuotraukos iš „Unsplash“.</p></footer>
+<nav class="dock" aria-label="Greiti veiksmai" data-dock><a href="#tvarkarastis">Tvarkaraštis</a><a href="#kainos">Kainos</a><a class="btn" href="#pirmas">Išbandyk nemokamai</a></nav>
+<dialog class="reg" aria-labelledby="reg-title" data-register></dialog>
+</body>
+</html>
