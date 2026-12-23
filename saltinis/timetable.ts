@@ -2,7 +2,7 @@
 import { coaches, coachById, type CoachId } from '../src/data/coaches';
 import { formatById, type FormatId } from '../src/data/formats';
 import { levelLabel, levels, type Level } from '../src/data/sessions';
-import { spotsText } from '../src/lib/i18n';
+import { spotsText, tx } from '../src/lib/i18n';
 import {
   addDays, BOOKING_DAYS, classesOn, dateText, daysBetween, fullDateText, inSentence, isBookable, mondayOf, partOf, statusOf, studioNow, suitsNewcomer, whenText,
   type DayPart, type Occurrence,
@@ -30,8 +30,8 @@ const nearest = (from = studioNow().date) => {
   return null;
 };
 const find = (id: string) => classesOn(id.slice(0, 10)).find((o) => o.id === id);
-const closed = (o: Occurrence) => ({ ended: 'Pasibaigė', closed: 'Registracija baigta', later: `Registracija nuo ${dateText(addDays(o.date, -BOOKING_DAYS))}`, open: '', full: '' })[statusOf(o)];
-const count = (n: number) => `${n} ${plural(n, ['treniruotė', 'treniruotės', 'treniruočių'], ['', ''])}`;
+const closed = (o: Occurrence) => ({ ended: tx('Pasibaigė', 'Finished'), closed: tx('Registracija baigta', 'Booking closed'), later: `${tx('Registracija nuo', 'Booking opens')} ${dateText(addDays(o.date, -BOOKING_DAYS))}`, open: '', full: '' })[statusOf(o)];
+const count = (n: number) => `${n} ${plural(n, ['treniruotė', 'treniruotės', 'treniruočių'], ['class', 'classes'])}`;
 /** Four states that differ in shape, not only in colour: solid · outlined · a low stub · a dashed trace. */
 const stateOf = (o: Occurrence) => (!fits(o) ? 'off' : gone(o) ? 'gone' : statusOf(o) === 'later' ? 'later' : o.left ? 'open' : 'full');
 const label = (o: Occurrence) => `${formatById(o.session.format).full}, ${fullDateText(o.date)}, ${o.session.start}. ${closed(o) || spotsText(o.left)}`;
@@ -43,7 +43,7 @@ const block = (o: Occurrence) => {
   const pos = `left:${at(toMinutes(s.start)).toFixed(2)}%;width:${((s.duration / (A1 - A0)) * 100).toFixed(2)}%;--h:${52 + f.intensity * 9.6}%`;
   // Classes outside the filter stay as a trace of the day's rhythm; they are not controls and are not read out.
   if (state === 'off') return `<span class="b off" aria-hidden="true" style="${pos}"></span>`;
-  const spots = state === 'open' ? (o.left === 1 ? 'Liko 1' : `Liko ${o.left}`) : state === 'full' ? 'Pilna' : '';
+  const spots = state === 'open' ? tx(`Liko ${o.left}`, `${o.left} left`) : state === 'full' ? tx('Pilna', 'Full') : '';
   return `<button class="b ${state}" type="button" data-occ="${o.id}" aria-pressed="${o.id === st.sel}" aria-label="${s.start} ${esc(f.short)}${spots ? ` ${spots}` : ''}: ${esc(label(o))}" style="${pos}"><i></i><b>${s.start}</b> <span>${esc(f.short)}</span> <em>${spots}</em></button>`;
 };
 const hours = () => `<div class="hrs" aria-hidden="true">${[7, 9, 11, 13, 15, 17, 19, 21].map((h) => `<i style="left:${at(h * 60)}%">${h}</i>`).join('')}</div>`;
@@ -52,13 +52,13 @@ const row = (o: Occurrence) => {
   const s = o.session;
   const f = formatById(s.format);
   const c = closed(o);
-  return `<li class="${c ? 'past' : ''}"><b>${s.start}</b><p><strong>${esc(f.full)}</strong><br>${esc(coachById(s.coach).name)}, ${esc(levelLabel(s.level).toLowerCase())}<br><span class="${!c && o.left < 3 ? 'low' : ''}">${c || spotsText(o.left)}</span></p>${c ? '' : `<button class="btn btn-s ${o.left ? '' : 'btn-l'}" type="button" data-book="${o.id}" aria-label="${o.left ? 'Registruotis' : 'Laukti vietos'}: ${esc(label(o))}">${o.left ? 'Registruotis' : 'Laukti vietos'}</button>`}</li>`;
+  return `<li class="${c ? 'past' : ''}"><b>${s.start}</b><p><strong>${esc(f.full)}</strong><br>${esc(coachById(s.coach).name)}, ${esc(levelLabel(s.level).toLowerCase())}<br><span class="${!c && o.left < 3 ? 'low' : ''}">${c || spotsText(o.left)}</span></p>${c ? '' : `<button class="btn btn-s ${o.left ? '' : 'btn-l'}" type="button" data-book="${o.id}" aria-label="${o.left ? tx('Registruotis', 'Book') : tx('Laukti vietos', 'Join waitlist')}: ${esc(label(o))}">${o.left ? tx('Registruotis', 'Book') : tx('Laukti vietos', 'Join waitlist')}</button>`}</li>`;
 };
 const dayList = () => {
   const all = classesOn(st.date).filter(fits);
   const live = all.filter((o) => !gone(o));
   const n = all.length - live.length;
-  return `<ul class="list">${(st.showGone ? all : live).map(row).join('')}</ul>${n ? `<button class="lnk" type="button" data-gone aria-expanded="${st.showGone}">${st.showGone ? 'Slėpti pasibaigusias' : `Rodyti pasibaigusias (${n})`}</button>` : ''}`;
+  return `<ul class="list">${(st.showGone ? all : live).map(row).join('')}</ul>${n ? `<button class="lnk" type="button" data-gone aria-expanded="${st.showGone}">${st.showGone ? tx('Slėpti pasibaigusias', 'Hide finished classes') : tx(`Rodyti pasibaigusias (${n})`, `Show finished classes (${n})`)}</button>` : ''}`;
 };
 const chip = (o: Occurrence) => `<button type="button" class="chip ${stateOf(o)}" data-occ="${o.id}" aria-pressed="${o.id === st.sel}" aria-label="${o.session.start} ${esc(formatById(o.session.format).short)}: ${esc(label(o))}"><b>${o.session.start}</b> ${esc(formatById(o.session.format).short)}</button>`;
 
@@ -74,23 +74,23 @@ export function draw(motion: 'none' | 'day' | 'week' = 'none') {
   $<HTMLSelectElement>('[data-coach]').value = st.coach;
   $<HTMLInputElement>('[data-free]').checked = st.free;
   const extra = [st.part !== 'all', st.level !== 'all', st.coach !== 'all', st.free].filter(Boolean).length;
-  $('[data-more-label]').textContent = extra ? `Daugiau filtrų, pasirinkta: ${extra}` : 'Daugiau filtrų';
+  $('[data-more-label]').textContent = extra ? tx(`Daugiau filtrų, pasirinkta: ${extra}`, `More filters, ${extra} selected`) : tx('Daugiau filtrų', 'More filters');
   $('[data-clear]').hidden = !extra && st.fmt === 'all';
   $<HTMLButtonElement>('[data-week="-1"]').disabled = monday <= mondayOf(today);
   $<HTMLButtonElement>('[data-week="1"]').disabled = addDays(monday, 7) > last();
-  $('[data-days]').innerHTML = week.map((d, i) => `<button type="button" data-d="${d}" aria-pressed="${st.view === 'day' && d === st.date}" class="${classesOn(d).some(good) ? '' : 'none'} ${d === today ? 'today' : ''}" aria-label="${DAYS_SHORT[i]} ${Number(d.slice(8))}: ${fullDateText(d)}${d === today ? ', šiandien' : ''}"><span>${DAYS_SHORT[i]}</span> <b>${Number(d.slice(8))}</b></button>`).join('');
+  $('[data-days]').innerHTML = week.map((d, i) => `<button type="button" data-d="${d}" aria-pressed="${st.view === 'day' && d === st.date}" class="${classesOn(d).some(good) ? '' : 'none'} ${d === today ? 'today' : ''}" aria-label="${DAYS_SHORT[i]} ${Number(d.slice(8))}: ${fullDateText(d)}${d === today ? tx(', šiandien', ', today') : ''}"><span>${DAYS_SHORT[i]}</span> <b>${Number(d.slice(8))}</b></button>`).join('');
 
   const pool = st.view === 'day' ? classesOn(st.date) : week.flatMap((d) => classesOn(d));
   if (!pool.some((o) => o.id === st.sel && fits(o))) st.sel = (pool.find(better) ?? pool.find(good))?.id ?? '';
   const free = pool.filter((o) => fits(o) && statusOf(o) === 'open').length;
-  $('[data-stat]').textContent = `${st.view === 'day' ? `${fullDateText(st.date)}${st.date === today ? ', šiandien' : ''}` : `Savaitė nuo ${dateText(monday)}`}: ${free ? `${count(free)} su laisvomis vietomis` : 'laisvų vietų nėra'}`;
+  $('[data-stat]').textContent = `${st.view === 'day' ? `${fullDateText(st.date)}${st.date === today ? tx(', šiandien', ', today') : ''}` : `${tx('Savaitė nuo', 'Week from')} ${dateText(monday)}`}: ${free ? `${count(free)} ${tx('su laisvomis vietomis', 'with free spots')}` : tx('laisvų vietų nėra', 'no free spots')}`;
   $('.key').hidden = small && st.view === 'day';
   $('.tt').classList.toggle('as-list', small && st.view === 'day' && pool.some(fits));
 
   const board = $('[data-board]');
   board.className = `board ${st.view}`;
   board.innerHTML = small
-    ? st.view === 'day' ? dayList() : week.filter((d) => d >= today).map((d) => `<div class="chips"><h3>${DAYS_SHORT[DAYS.findIndex((_, i) => week[i] === d)]} ${Number(d.slice(8))}</h3><div>${classesOn(d).filter((o) => fits(o) && !gone(o)).map(chip).join('') || '<span class="note">nėra</span>'}</div></div>`).join('')
+    ? st.view === 'day' ? dayList() : week.filter((d) => d >= today).map((d) => `<div class="chips"><h3>${DAYS_SHORT[DAYS.findIndex((_, i) => week[i] === d)]} ${Number(d.slice(8))}</h3><div>${classesOn(d).filter((o) => fits(o) && !gone(o)).map(chip).join('') || `<span class="note">${tx('nėra', 'none')}</span>`}</div></div>`).join('')
     : st.view === 'day' ? `<div class="axis">${classesOn(st.date).map(block).join('')}<span class="cur" aria-hidden="true"></span></div>${hours()}`
       : week.map((d, r) => `<div class="row ${d === today ? 'now' : ''}"><h3>${DAYS[r]}<span>${dateText(d)}</span></h3><div class="axis">${classesOn(d).map(block).join('')}</div></div>`).join('') + `<div class="row"><span></span>${hours()}</div>`;
   detail();
@@ -114,27 +114,26 @@ function detail() {
   const box = $('[data-det]');
   if (!o) {
     const d = nearest();
-    box.innerHTML = `<div><strong>${st.view === 'day' ? 'Šią dieną' : 'Šią savaitę'} tinkamų treniruočių nebėra</strong><p>${d ? `Artimiausia: ${inSentence(fullDateText(d))}.` : 'Per artimiausias 14 dienų tokių treniruočių nėra. Pakeisk filtrus.'}</p></div>${d ? `<button class="btn" type="button" data-goto="${d}">Rodyti šią dieną</button>` : '<button class="btn" type="button" data-clear>Išvalyti filtrus</button>'}`;
+    box.innerHTML = `<div><strong>${st.view === 'day' ? tx('Šią dieną tinkamų treniruočių nebėra', 'No more matching classes on this day') : tx('Šią savaitę tinkamų treniruočių nebėra', 'No more matching classes this week')}</strong><p>${d ? `${tx('Artimiausia', 'Next')}: ${inSentence(fullDateText(d))}.` : tx('Per artimiausias 14 dienų tokių treniruočių nėra. Pakeisk filtrus.', 'There are no such classes in the next 14 days. Change the filters.')}</p></div>${d ? `<button class="btn" type="button" data-goto="${d}">${tx('Rodyti šią dieną', 'Show that day')}</button>` : `<button class="btn" type="button" data-clear>${tx('Išvalyti filtrus', 'Clear filters')}</button>`}`;
     return;
   }
   const s = o.session;
   const c = closed(o);
-  box.innerHTML = `<div><strong>${esc(formatById(s.format).full)}</strong><p>${whenText(o.date)}, ${s.start}–${endTime(s.start, s.duration)}</p></div><p>${esc(coachById(s.coach).name)}<br>${esc(levelLabel(s.level))}</p>${c ? `<p class="shut">${c}</p>` : `<p class="${o.left < 3 ? 'low' : ''}">${spotsText(o.left)}</p><button class="btn ${o.left ? '' : 'btn-l'}" type="button" data-book="${o.id}">${o.left ? 'Registruotis' : 'Į laukiančiųjų sąrašą'}</button>`}`;
+  box.innerHTML = `<div><strong>${esc(formatById(s.format).full)}</strong><p>${whenText(o.date)}, ${s.start}–${endTime(s.start, s.duration)}</p></div><p>${esc(coachById(s.coach).name)}<br>${esc(levelLabel(s.level))}</p>${c ? `<p class="shut">${c}</p>` : `<p class="${o.left < 3 ? 'low' : ''}">${spotsText(o.left)}</p><button class="btn ${o.left ? '' : 'btn-l'}" type="button" data-book="${o.id}">${o.left ? tx('Registruotis', 'Book') : tx('Į laukiančiųjų sąrašą', 'Join the waitlist')}</button>`}`;
 }
 
-/** Open the timetable from another section with one filter set and everything else cleared. */
-export function toTimetable(p: Partial<typeof EMPTY>) {
-  Object.assign(st, EMPTY, { view: 'day', sel: '' }, p);
-  st.date = nearest() ?? st.date;
-  draw('day');
-  $('#tvarkarastis').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' });
-}
 export const refresh = () => { if (!$('.tt').contains(document.activeElement)) draw(); };
 
 export function initTimetable() {
-  $('[data-kinds]').innerHTML = `<button type="button" data-kind="all">Visos</button>${ORDER.map((id) => `<button type="button" data-kind="${id}">${esc(formatById(id).short)}</button>`).join('')}`;
-  $('[data-level]').innerHTML = `<option value="all">visi</option>${levels.map((l) => `<option value="${l.id}">${esc(l.label.toLowerCase())}</option>`).join('')}`;
-  $('[data-coach]').innerHTML = `<option value="all">visi</option>${coaches.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}`;
+  $('[data-kinds]').innerHTML = `<button type="button" data-kind="all">${tx('Visos', 'All')}</button>${ORDER.map((id) => `<button type="button" data-kind="${id}">${esc(formatById(id).short)}</button>`).join('')}`;
+  $('[data-level]').innerHTML = `<option value="all">${tx('visi', 'any')}</option>${levels.map((l) => `<option value="${l.id}">${esc(l.label.toLowerCase())}</option>`).join('')}`;
+  $('[data-coach]').innerHTML = `<option value="all">${tx('visi', 'any')}</option>${coaches.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}`;
+  // Links from other pages: ?fmt=strength, ?coach=ieva
+  const q = new URLSearchParams(location.search);
+  const fmt = ORDER.find((x) => x === q.get('fmt'));
+  const coach = coaches.find((x) => x.id === q.get('coach'));
+  if (fmt) st.fmt = fmt;
+  if (coach) { st.coach = coach.id; $<HTMLDetailsElement>('[data-more]').open = true; }
   st.date = nearest() ?? st.date;
   const root = $('.tt');
   root.addEventListener('click', (e) => {
