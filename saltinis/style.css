@@ -53,6 +53,7 @@ main > .hero { position: sticky; z-index: 0; padding: 0; background: var(--petro
 .top:not(.solid):not(.open)::before { content: ''; position: absolute; inset: 0 0 auto; height: 130px; z-index: -1; background: linear-gradient(rgba(12, 32, 38, .82), rgba(12, 32, 38, .5) 55%, transparent); pointer-events: none; }
 
 /* ---------- Head of every inner page ---------- */
+html:not([data-page='home']) .top::before { content: none !important; } /* the shade is only needed over the hero photo */
 main > .head { background: var(--petrol); color: var(--white); padding-block: 124px 52px; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; } .head h1 { font-size: clamp(42px, 4.6vw, 64px); line-height: 1; letter-spacing: -.045em; } .head p { margin-top: 16px; font-size: var(--t-lead); line-height: 1.5; max-width: 46ch; color: #d5e0e0; text-wrap: pretty; }
 .big { height: 104px; gap: 8px; margin-bottom: -52px; flex: none; } .big i { width: 16px; transform-origin: bottom; } .big i:first-child, .big i:last-child { width: 36px; } .big i:nth-child(1) { height: 60%; } .big i:nth-child(3) { height: 75%; } .big i:nth-child(4) { height: 40%; } .big { align-items: flex-end; } .big i:nth-child(2) { height: 100%; }
 
